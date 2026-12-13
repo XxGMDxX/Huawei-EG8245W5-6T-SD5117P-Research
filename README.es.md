@@ -125,3 +125,69 @@ Los parsers UBI v2, validadores EC/VID, comparadores RAW, recorridos SquashFS,
 auditorías ARM y pruebas están en `scripts/` y `tests/`. Los scripts que
 requieren evidencia privada aceptan rutas del operador en el árbol de trabajo;
 los fixtures no se distribuyen en este repositorio.
+
+## Cronología y modelo de datos
+
+La investigación comenzó preservando MAIN y OOB por separado, calculando
+hashes y registrando página, PEB, estado ECC y herramienta de lectura. Después
+se construyeron conversiones reproducibles entre página física, PEB, LEB,
+volumen y offset de imagen. Esta separación evita confundir una posición dentro
+del rootfs con una dirección física NAND.
+
+La reconstrucción UBI valida primero EC y VID mediante magic y CRC. Luego agrupa
+por volumen y LEB, compara `sqnum`, `copy_flag`, tamaños y CRC de datos cuando
+están disponibles, y conserva la razón de cada selección. Las áreas incompletas
+no se rellenan con ceros ni con bytes de otra área.
+
+El superblock SquashFS se validó antes de recorrer inodos, directorios,
+fragmentos, IDs y XAttrs. Cada bloque de metadata se trata como un stream
+independiente con límites propios. Los cuatro controles positivos producen
+428, 8192, 4288 y 912 bytes. La salida parcial de LZMA solo sirve para
+diagnóstico; no se presenta como directorio recuperado.
+
+El lector PNDR permitió comparar una carga NAND con lecturas repetidas de la
+caché. MAIN se mantuvo estable en la página de control y variaron 52 bytes de
+la región OOB asociada a paridad ECC entre cargas independientes. Esto es una
+observación reproducible, no una certificación de qué bytes son físicamente
+correctos.
+
+## Procedencia de cada conclusión
+
+```text
+fuente → volumen → PEB → LEB → página → columna → offset → bytes → SHA-256
+```
+
+Un CRC de cabecera UBI no certifica el contenido del LEB. Un CRC de transporte
+PNDR no certifica ECC ni el filesystem. Un hash de una imagen reconstruida no
+reemplaza el hash de la fuente física.
+
+## Comandos de reproducción
+
+```powershell
+py -3 scripts/parse-ubi-main.py --help
+py -3 scripts/reconstruct-ubi-volume-v2.py --help
+py -3 scripts/squashfs-deterministic-walk.py --help
+py -3 scripts/analyze-uboot-arm.py --help
+py -3 -m unittest discover -s tests -p "test_*.py" -q
+```
+
+Los análisis que necesitan dumps, mapas o exports Ghidra requieren fixtures
+privados suministrados por el operador. Esos fixtures se excluyen del repositorio
+público, pero el método y los parsers permanecen disponibles.
+
+## Preguntas abiertas
+
+| Pregunta | Evidencia actual | Estado |
+|---|---|---|
+| ¿La selección UBI es correcta? | Cabeceras y comparación v2 | Parcial |
+| ¿El rootfs está íntegro? | Superblock y metadata positiva | Bloqueado |
+| ¿Por qué falla el directorio raíz? | Stream LZMA y discrepancia de adquisición | Hipótesis abierta |
+| ¿Dónde está el fragmento 445? | Índice fuera de `bytes_used` | Bloqueado |
+| ¿U-Boot A/B es homólogo? | Framing, etiqueta, tamaño y vectores | Parcial confirmado |
+| ¿Se transforma antes de ejecutar? | Cadenas y rutas estáticas | No demostrado |
+| ¿Existe un Device Tree completo? | Candidatos incompletos | Bloqueado |
+
+La evidencia nueva de mayor valor sería una lectura realmente independiente de
+las páginas del directorio raíz, fragment index y metadata afectados, conservando
+MAIN, OOB y estado ECC, o un StartCode separado con referencias reales al
+registro `whwh` y su campo de longitud.

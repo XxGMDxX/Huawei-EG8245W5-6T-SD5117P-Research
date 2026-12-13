@@ -81,3 +81,67 @@ and [LICENSE_STATUS.md](LICENSE_STATUS.md) before redistribution.
 The scripts and tests under `scripts/` and `tests/` implement these stages.
 Analyses requiring private fixtures accept operator-supplied paths; those
 fixtures are intentionally absent from this repository.
+
+## Timeline and data model
+
+The investigation began by preserving MAIN and OOB separately, calculating
+hashes and recording page, PEB, ECC state and reader. Reproducible conversions
+were then built between physical pages, PEBs, LEBs, volumes and image offsets.
+This prevents a rootfs position from being mistaken for a physical NAND address.
+
+UBI reconstruction validates EC and VID magic/CRC first. It then groups by
+volume and LEB, compares `sqnum`, `copy_flag`, sizes and data CRCs where
+available, and records the reason for each selection. Incomplete areas are
+never filled with zeroes or bytes borrowed from another area.
+
+The SquashFS superblock was validated before walking inodes, directories,
+fragments, IDs and XAttrs. Each metadata block is handled as an independent
+stream with its own bounds. Four positive controls produce 428, 8192, 4288 and
+912 bytes. Partial LZMA output is diagnostic only and is never presented as a
+recovered directory.
+
+The PNDR reader separated one NAND cache load from repeated cache reads. MAIN
+was stable on the control page while 52 OOB bytes in the ECC-parity region
+varied between independent loads. This is a reproducible observation, not a
+certificate of which physical representation is correct.
+
+## Provenance of conclusions
+
+```text
+source → volume → PEB → LEB → page → column → offset → bytes → SHA-256
+```
+
+An UBI header CRC does not certify LEB contents. A PNDR transport CRC does not
+certify NAND ECC or filesystem integrity. A reconstructed-image hash does not
+replace the physical-source hash.
+
+## Reproduction commands
+
+```powershell
+py -3 scripts/parse-ubi-main.py --help
+py -3 scripts/reconstruct-ubi-volume-v2.py --help
+py -3 scripts/squashfs-deterministic-walk.py --help
+py -3 scripts/analyze-uboot-arm.py --help
+py -3 -m unittest discover -s tests -p "test_*.py" -q
+```
+
+Analyses requiring dumps, maps or Ghidra exports need private fixtures supplied
+by the operator. Those fixtures are excluded from the public repository while
+the method and parsers remain available.
+
+## Open questions
+
+| Question | Current evidence | Status |
+|---|---|---|
+| Is UBI selection correct? | Headers and v2 comparison | Partial |
+| Is the rootfs intact? | Superblock and positive metadata | Blocked |
+| Why does the root directory fail? | LZMA stream and acquisition discrepancy | Open hypothesis |
+| Where is fragment 445? | Index outside `bytes_used` | Blocked |
+| Are A/B U-Boot candidates homologous? | Framing, label, size and vectors | Partially confirmed |
+| Is the payload transformed before execution? | Static strings and paths | Not demonstrated |
+| Is a complete Device Tree available? | Incomplete candidates | Blocked |
+
+The highest-value new evidence would be a truly independent read of pages
+holding the root directory, fragment index and affected metadata, preserving
+MAIN, OOB and ECC status, or a separate StartCode artifact with real references
+to the `whwh` record and its length field.
