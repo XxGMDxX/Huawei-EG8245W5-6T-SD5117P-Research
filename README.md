@@ -46,3 +46,38 @@ py -3 -m unittest discover -s tests -p "test_*.py" -q
 
 See [README.es.md](README.es.md), the bilingual documentation under `docs/`,
 and [LICENSE_STATUS.md](LICENSE_STATUS.md) before redistribution.
+
+## Step-by-step workflow
+
+1. **Preserve acquisition.** Keep MAIN and OOB immutable, record SHA-256,
+   geometry, page, PEB and ECC metadata, and compare repeated reads byte by
+   byte without treating agreement as absolute integrity proof.
+2. **Map physical geometry.** Relate 2048-byte MAIN pages and 128-byte OOB to
+   64-page, 131072-byte PEBs while keeping physical offsets, PEBs, LEBs,
+   volumes and image offsets distinct.
+3. **Reconstruct UBI.** Validate EC/VID magic and CRC, group by volume and LEB,
+   compare `sqnum`, `copy_flag`, sizes and data CRCs, and explain every PEB
+   selection. Missing LEBs are never filled with invented data.
+4. **Locate Linux components.** Validate superblocks, uImage containers,
+   kernel, rootfs and boundaries. Record offset, size, hash and provenance for
+   every derived component. Signature scanners are only cross-checks.
+5. **Walk SquashFS metadata.** Parse the two-byte metadata headers per block,
+   distinguish compressed/uncompressed blocks, respect bounds and decode LZMA
+   streams independently. Decompressed offsets are never treated as physical
+   offsets.
+6. **Validate recovery.** A block is recovered only when decompression ends,
+   output size matches and internal structures validate. Positive controls
+   include 428-, 8192-, 4288- and 912-byte metadata outputs. The 2668-byte root
+   directory and fragment 445 remain blocked rather than repaired speculatively.
+7. **Audit boot code.** Analyze the U-Boot candidate as ARM32 little-endian
+   with Capstone and Ghidra without executing it. Separate CALL, DATA and
+   string references, and treat boot messages as clues rather than runtime proof.
+8. **Compare A/B.** Find homologous records independently rather than assuming
+   offsets. The two observed `whwh` U-Boot records share a 487340-byte ARM
+   payload; matching and differing regions are both retained.
+9. **Classify conclusions.** Use CONFIRMED, PARTIAL, HYPOTHESIS and BLOCKED so
+   unresolved integrity and boot questions remain visible.
+
+The scripts and tests under `scripts/` and `tests/` implement these stages.
+Analyses requiring private fixtures accept operator-supplied paths; those
+fixtures are intentionally absent from this repository.
