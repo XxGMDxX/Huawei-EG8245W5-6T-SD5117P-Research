@@ -1,0 +1,231 @@
+{
+  "repository": "Huawei-EG8245W5-6T-SD5117P-Research",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 148,
+      "sha256": "08204041c011d150b604f968a93caec20344085eda4950c2fcf666bf6db996fc"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 171,
+      "sha256": "3054fb714ffdd54a1443b4e656224241d7ba04c598dda813c086230ec4232ea5"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 320,
+      "sha256": "f34b2165291cce358c532483c5b1ae5d10007459b8710a373dc3f5bb1b16eb41"
+    },
+    {
+      "path": "docs/en/RESEARCH_SCOPE.md",
+      "bytes": 551,
+      "sha256": "393ebf0bfdf0d6414361f3a4c617dc964ea1917bac6c5a667f00665bb1fa18db"
+    },
+    {
+      "path": "docs/es/ALCANCE_INVESTIGACION.md",
+      "bytes": 579,
+      "sha256": "5bf4016aa1e144563f7471f3516643a89618fe1ae73d4bd1219c5813f2ef2937"
+    },
+    {
+      "path": "LICENSE_STATUS.md",
+      "bytes": 419,
+      "sha256": "128fe25aaf818a2bf5da922ffbb956bf3cce98c5675d5e540213b6cf37c1cbe1"
+    },
+    {
+      "path": "README.es.md",
+      "bytes": 690,
+      "sha256": "0f1f170940339b3f3442d2ad4ece2eeb0f4fb8466ab255839e7a78054b6a8e02"
+    },
+    {
+      "path": "README.md",
+      "bytes": 703,
+      "sha256": "e77473cac982bb918e7a2193e16b4311a9aed38ea06a308e757f0bd74c6e59da"
+    },
+    {
+      "path": "scripts/__pycache__/analyze-uboot-arm.cpython-312.pyc",
+      "bytes": 6596,
+      "sha256": "0c1eff93ee74c5fa2bc34cdc6133ba0eadffd4d90bd8e8fbe7c15e7a91007fb5"
+    },
+    {
+      "path": "scripts/__pycache__/compare-ubi-reader.cpython-312.pyc",
+      "bytes": 5377,
+      "sha256": "86fa784b162ab4f8976ff2553b8dfb7571d27effc8246cbf8608dd0a66901e97"
+    },
+    {
+      "path": "scripts/__pycache__/phase65_ubi_header_audit.cpython-312.pyc",
+      "bytes": 9139,
+      "sha256": "6ae15a44fea361dee820afbe928ce6872f8921a3b7512a39e235cd5eb26531f5"
+    },
+    {
+      "path": "scripts/__pycache__/phase67_backend_integrity.cpython-312.pyc",
+      "bytes": 11798,
+      "sha256": "8351cb0739142f822a1152283e2c522e4f1d0802277e6efd60a596968150feac"
+    },
+    {
+      "path": "scripts/__pycache__/phase68_uboot_ab.cpython-312.pyc",
+      "bytes": 10712,
+      "sha256": "7543a90227c9397149b5907c0ba3ab9951a4f09ce3621ea3c15c8ca22279cff8"
+    },
+    {
+      "path": "scripts/__pycache__/physical-offset-map.cpython-312.pyc",
+      "bytes": 1802,
+      "sha256": "05c3dbcdf2d0702bd41e99708275bda280c2152005510f56a586bf37e98c3585"
+    },
+    {
+      "path": "scripts/__pycache__/reconstruct-ubi-volume-v2.cpython-312.pyc",
+      "bytes": 10798,
+      "sha256": "a1bffac916aaa6ba703b82ebecda1d79471963474235605412f69db5dbc8ffc1"
+    },
+    {
+      "path": "scripts/__pycache__/squashfs-deterministic-walk.cpython-312.pyc",
+      "bytes": 12511,
+      "sha256": "967917d2dc8760693107662989e977a02da1fb912a754f93db9bed8c919950d7"
+    },
+    {
+      "path": "scripts/__pycache__/squashfs-metadata-diff-audit.cpython-312.pyc",
+      "bytes": 6892,
+      "sha256": "23de7916e7d92ff77ce2315247fc0309b6ca75dc1b566fbd07a54f80bc3ad57f"
+    },
+    {
+      "path": "scripts/analyze-uboot-arm.py",
+      "bytes": 3722,
+      "sha256": "71ab2a59c990e95d215e850ab489d1d1b2664d5a90f3ccbe8eb87ed925ea77a1"
+    },
+    {
+      "path": "scripts/compare-ubi-reader.py",
+      "bytes": 2366,
+      "sha256": "44ca81bbc6089d21f2bfdaccc7f336f8b0b52e6bf091ef312300a69897271a09"
+    },
+    {
+      "path": "scripts/compare-ubi-selection-v2.py",
+      "bytes": 2499,
+      "sha256": "81b5efe21f9b820cec07be57134039000ed25530e90fffa7bb695a52a86137e8"
+    },
+    {
+      "path": "scripts/hwnp_analyzer.py",
+      "bytes": 4602,
+      "sha256": "6aa432523e87313425a3d9bb5e952f71a9efba53e99c98886ff272cbbb83fb2c"
+    },
+    {
+      "path": "scripts/parse-ubi-main.py",
+      "bytes": 3643,
+      "sha256": "1b396e49bbe5e5c95e10f0244d44779503d6349c89461e321e03bed83b8c71c4"
+    },
+    {
+      "path": "scripts/phase65_ubi_header_audit.py",
+      "bytes": 6155,
+      "sha256": "fe24a4f450d774d6f0df1ec35638509f4c4f9a8ecb0451dce5e78d28661e74dc"
+    },
+    {
+      "path": "scripts/physical-offset-map.py",
+      "bytes": 972,
+      "sha256": "9b21b2bd488b05703f0ab33ad33a8d969995abb5aaac6c1ac9b83460c9a88b13"
+    },
+    {
+      "path": "scripts/reconstruct-ubi-volume-v2.py",
+      "bytes": 6791,
+      "sha256": "283847285b48941d473f167784140b906b9b461f4ea3b37ebfdcfee31e2af60f"
+    },
+    {
+      "path": "scripts/squashfs-deterministic-walk.py",
+      "bytes": 6420,
+      "sha256": "f046359a1905d6298eb20c3e6b0248093d75903500814ac7cee9019f3e0ea5ae"
+    },
+    {
+      "path": "scripts/squashfs-metadata-diff-audit.py",
+      "bytes": 3786,
+      "sha256": "6ffac71afe5562a4fde2142154911cc6592d9b57f7469341f121d87439b041c7"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 375,
+      "sha256": "b9585703eff16938ac4108c72b0a1131486a03d93cb6eb50cfdf482da2ec0153"
+    },
+    {
+      "path": "tests/__pycache__/test_deterministic_squashfs.cpython-312.pyc",
+      "bytes": 2893,
+      "sha256": "a132928f9b5b6f56c171579f4ea239b79b94f91afdf061e2d0389f4effa7fcbe"
+    },
+    {
+      "path": "tests/__pycache__/test_phase65_ubi_header_audit.cpython-312.pyc",
+      "bytes": 2811,
+      "sha256": "ee9a6bcb8b79c8933d028494343d237f32ed125440de9ded2fc01dba031425aa"
+    },
+    {
+      "path": "tests/__pycache__/test_phase66_readpath_audit.cpython-312.pyc",
+      "bytes": 3471,
+      "sha256": "7cf2cf8c68d398df179155f76ee8e38b98c89ee58d8dec93ba76c970cbc37c0a"
+    },
+    {
+      "path": "tests/__pycache__/test_phase67_backend_integrity.cpython-312.pyc",
+      "bytes": 4536,
+      "sha256": "f25401e5bbbacc77344ef67ce3fe8eb8c4679ec6d5357a39e873c22a69e10c35"
+    },
+    {
+      "path": "tests/__pycache__/test_phase68_uboot_ab.cpython-312.pyc",
+      "bytes": 4557,
+      "sha256": "83912e64dd62eee5e50d41e653cbad75e7e6ca8a4b71d418796c9188cef39fd8"
+    },
+    {
+      "path": "tests/__pycache__/test_phase69_startcode_loader.cpython-312.pyc",
+      "bytes": 2677,
+      "sha256": "7b052300afd703f3c48f47c8f5e76e20532cdccf069cfc261c42514142ad0e24"
+    },
+    {
+      "path": "tests/__pycache__/test_physical_offset_map.cpython-312.pyc",
+      "bytes": 1876,
+      "sha256": "51d54b33db825a108221d3ac34724c2441c113d9604849f18da7140db39f4503"
+    },
+    {
+      "path": "tests/__pycache__/test_squashfs_metadata_audit.cpython-312.pyc",
+      "bytes": 2760,
+      "sha256": "e2cc8cfef81693b9deb831ced3025fad3c1eb47925ebddcfcab1103bf68a422e"
+    },
+    {
+      "path": "tests/__pycache__/test_ubi_reader_adapter.cpython-312.pyc",
+      "bytes": 2134,
+      "sha256": "e21b7d1be876e1bf50daf2fe890ef36e241a71f7c553bcf5b9765089bc875c81"
+    },
+    {
+      "path": "tests/__pycache__/test_ubi_selector_v2.cpython-312.pyc",
+      "bytes": 5652,
+      "sha256": "8d1d31212ccedcb548962d2772f65e9507229dd4522b171b7ae446c725ae449a"
+    },
+    {
+      "path": "tests/__pycache__/test_uboot_arm.cpython-312.pyc",
+      "bytes": 3524,
+      "sha256": "9de7cade5369d239e9c45c6c605ebdb3ac60daad4228249915a8a66ac5aaa862"
+    },
+    {
+      "path": "tests/test_deterministic_squashfs.py",
+      "bytes": 972,
+      "sha256": "1fed839109ac0a16e1000a7ebcc88b9e7234569e41772fb65cc827666a6730cf"
+    },
+    {
+      "path": "tests/test_phase65_ubi_header_audit.py",
+      "bytes": 1078,
+      "sha256": "4437f345cdf91da1002ec0e2de8867893c3015195d50500dedee8c7a822ec247"
+    },
+    {
+      "path": "tests/test_squashfs_metadata_audit.py",
+      "bytes": 975,
+      "sha256": "94ca3144da54ca3d9b9c2d4401695e19e06bc30a78a61a1ac3dce40d777c1f6c"
+    },
+    {
+      "path": "tests/test_ubi_reader_adapter.py",
+      "bytes": 653,
+      "sha256": "dfc69382838b78791b46d66724922f265b51f09ef43b4d269086c6c4e2885884"
+    },
+    {
+      "path": "tests/test_ubi_selector_v2.py",
+      "bytes": 2379,
+      "sha256": "43f6805cd72b6ff7b356e0cd5281114accc301ded8ade01ecdc0f122e92cf702"
+    },
+    {
+      "path": "tests/test_uboot_arm.py",
+      "bytes": 1364,
+      "sha256": "3d701c74a3def87788921aed277dbe8cbf594ced2933aa547a8eb8cf0bbc04d6"
+    }
+  ],
+  "binary_evidence_included": false
+}
